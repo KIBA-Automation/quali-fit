@@ -940,7 +940,15 @@ if mode == "manage":
     elif choice:
         st.subheader(TABLE_LABELS.get(choice, choice))
         # ---- Generic CRUD (all other tables) ----
-        df = db.fetch_all(choice)
+        # Keep the row order and version the editor originally displayed.
+        cache_key = f"{choice}_baseline"
+        if st.button("최신 데이터 다시 읽기 (편집 취소)"):
+            st.session_state.pop(cache_key, None)
+            st.session_state.pop(f"{choice}_editor", None)
+        if cache_key not in st.session_state:
+            baseline = db.fetch_all(choice)
+            st.session_state[cache_key] = (baseline, baseline.attrs["revision"])
+        df, expected = st.session_state[cache_key]
 
         # 자격증 보유: 만료 주의 패널 + 색상 표시 + 상태 포함 CSV (편집은 아래 표).
         if choice == "employee_cert":
@@ -991,12 +999,13 @@ if mode == "manage":
                     st.error(msg)
             else:
                 try:
-                    db.save_diff(choice, df, diff)
+                    db.save_diff(choice, df, diff, expected=expected)
+                    del st.session_state[cache_key]
                     st.toast("저장됨.", icon="✅")
                     del st.session_state[editor_key]
                     st.rerun()
                 except Exception as e:
-                    st.error(f"저장 오류: {e}", icon="❌")
+                    st.error(f"저장하지 못했습니다. {e}" if isinstance(e, RuntimeError) else "저장 실패. 입력값, 저장 공간과 백업 폴더 권한을 확인하세요.", icon="❌")
 
         if choice == "employee":
             st.divider()

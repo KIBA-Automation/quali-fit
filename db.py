@@ -1,6 +1,8 @@
 """SQLite layer (pure — no Streamlit). Schema and seed live here."""
 
 import os
+from contextlib import closing, contextmanager
+from uuid import uuid4
 import sqlite3
 import pandas as pd
 from pathlib import Path
@@ -222,14 +224,50 @@ def table_meta(table: str) -> dict:
         "auto_id_cols":  sorted(auto_id_cols),
     }
 
-def save_diff(table: str, original_df: pd.DataFrame, diff: dict) -> None:
+
+def revision():
+    """Track WAL writes as well as checkpoints of the main database."""
+    def stamp(path):
+        try:
+            info = path.stat()
+            return (info.st_mtime_ns, info.st_size)
+        except FileNotFoundError:
+            return None
+    return stamp(DB_PATH), stamp(Path(str(DB_PATH) + "-wal"))
+
+
+@contextmanager
+def protected_write(expected=None, *, snapshot=None):
+    directory = DATA_DIR / ".backup"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    with closing(connect()) as conn, conn:
+        conn.execute("BEGIN IMMEDIATE")
+        # A WAL checkpoint can change timestamps without modifying any row.
+        stale = expected is not None and revision() != expected
+        if snapshot is not None:
+            table, original = snapshot
+            stale = not _read_table(table, conn).equals(original)
+        if stale:
+            raise RuntimeError("다른 저장이 감지되었습니다. 새로고침 후 다시 편집해 주세요.")
+        path = directory / (uuid4().hex + ".db")
+        try:
+            path.touch(mode=0o600, exist_ok=False)
+            with closing(sqlite3.connect(DB_PATH)) as reader, closing(sqlite3.connect(path)) as target:
+                reader.backup(target)
+        except Exception:
+            path.unlink(missing_ok=True)
+            raise
+        yield conn
+
+
+def save_diff(table: str, original_df: pd.DataFrame, diff: dict, *, expected=None) -> None:
     """Apply data_editor diff (deleted / edited / added) to any
     known table in a single transaction. PK columns are discovered
     at runtime via PRAGMA table_info, so single and composite PKs are handled uniformly."""
     if table not in KNOWN_TABLES:
         raise ValueError(f"Unknown table: {table}")
     
-    with connect() as conn:
+    with protected_write(expected, snapshot=(table, original_df)) as conn:
         info = conn.execute(f"PRAGMA table_info({table})").fetchall()
         pk_cols = [r["name"] for r in info if r["pk"] > 0]
         all_cols = {r["name"] for r in info}
@@ -278,27 +316,35 @@ def fetch_all(table: str) -> pd.DataFrame:
     read-only and exist purely for display."""
     if table not in KNOWN_TABLES:
         raise ValueError(f"Unknown table: {table}")
-    with connect() as conn:
-        info = conn.execute(f"PRAGMA table_info({table})").fetchall()
-        fks = conn.execute(f"PRAGMA foreign_key_list({table})").fetchall()
-        fk_by_col = {fk["from"]: fk for fk in fks}
+    with closing(connect()) as conn, conn:
+        conn.execute("BEGIN")
+        frame = _read_table(table, conn)
+        frame.attrs["revision"] = revision()
+        return frame
 
-        select_parts: list[str] = []
-        for col_info in info:
-            col = col_info["name"]
-            select_parts.append(f"{table}.{col}")
-            fk = fk_by_col.get(col)
-            if fk:
-                for label in DERIVED_LABELS.get(fk["table"], []):
-                    select_parts.append(f"{fk['table']}.{label}")
 
-        join_parts = [
-            f"LEFT JOIN {fk['table']} ON {table}.{fk['from']} = {fk['table']}.{fk['to']}"
-            for fk in fks
-        ]
+def _read_table(table, conn):
+    info = conn.execute(f"PRAGMA table_info({table})").fetchall()
+    fks = conn.execute(f"PRAGMA foreign_key_list({table})").fetchall()
+    fk_by_col = {fk["from"]: fk for fk in fks}
 
-        sql = f"SELECT {', '.join(select_parts)} FROM {table} {' '.join(join_parts)}"
-        return pd.read_sql_query(sql, conn)
+    select_parts: list[str] = []
+    for col_info in info:
+        col = col_info["name"]
+        select_parts.append(f"{table}.{col}")
+        fk = fk_by_col.get(col)
+        if fk:
+            for label in DERIVED_LABELS.get(fk["table"], []):
+                select_parts.append(f"{fk['table']}.{label}")
+
+    join_parts = [
+        f"LEFT JOIN {fk['table']} ON {table}.{fk['from']} = {fk['table']}.{fk['to']}"
+        for fk in fks
+    ]
+
+    sql = f"SELECT {', '.join(select_parts)} FROM {table} {' '.join(join_parts)}"
+    return pd.read_sql_query(sql, conn)
+
 
 def fetch_cert_profile(work_code: str) -> pd.DataFrame:
     """Certs required by a work_code, sorted by influence DESC.
@@ -504,6 +550,7 @@ def save_mapping_matrix_diff(
     edited: pd.DataFrame,
     *,
     row_axis: str,
+    expected=None,
 ) -> dict:
     """Diff two wide matrices cell-by-cell; apply INSERT/UPDATE/DELETE to
     work_code_cert_map in one transaction.
@@ -553,7 +600,7 @@ def save_mapping_matrix_diff(
             elif int(o) != ev:
                 updates.append((ev, wc, cc))
 
-    with connect() as conn:
+    with protected_write(expected) as conn:
         for params in deletes:
             conn.execute(
                 "DELETE FROM work_code_cert_map WHERE work_code = ? AND cert_code = ?",
