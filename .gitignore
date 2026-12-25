@@ -32,3 +32,5 @@ app.db
 
 # 배포 시크릿 (htpasswd 해시 포함) — 절대 커밋 금지
 k8s/secret-*.yaml
+
+.backup/

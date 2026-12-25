@@ -19,3 +19,5 @@ LICENSE
 CLAUDE.md
 k8s
 scripts
+
+.backup/
