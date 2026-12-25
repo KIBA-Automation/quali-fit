@@ -18,6 +18,16 @@
 </header>
 
 <main>
+  <section class="card">
+    <h2>이번 보고에서 확인할 일</h2>
+    <p>아래 주간 기록은 2026년 6월에 작성한 자료입니다. 최근 변경은 다음 세 목록에서 날짜순으로 볼 수 있습니다.</p>
+    <ol>
+      <li><a href="https://github.com/KIBA-Automation/quali-fit/issues?q=is%3Aissue+is%3Aopen+sort%3Aupdated-desc">남은 일</a>에서 요청과 완료 조건을 읽습니다.</li>
+      <li><a href="https://github.com/KIBA-Automation/quali-fit/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-desc">검토 중인 변경</a>에서 시험 결과와 한계를 살펴봅니다. 초안은 바뀔 수 있습니다.</li>
+      <li><a href="https://github.com/KIBA-Automation/quali-fit/pulls?q=is%3Apr+is%3Amerged+sort%3Aupdated-desc">반영한 변경</a>에서 병합일을 확인합니다. 실제 배포는 서비스 하단의 버전과 대조합니다.</li>
+    </ol>
+    <p><a href="#weeks">주간 기록</a> · <a href="#versions">버전 기록</a> · <a href="#how">일하는 방식</a></p>
+  </section>
 <div class="wrap">
 
   <!-- 1. 진행 보드 -->
@@ -35,7 +45,7 @@
           <div class="title">안전 저장 &amp; 자동 백업</div>
           <div class="note">저장할 때 백업본을 자동으로 남기고, 두 사람이 동시에 고쳐도 안 꼬이게.</div>
           <div class="meta"><span class="vchip">버전 0.1.1</span>
-            <a class="more" href="https://github.com/bookseal/quali-fit/issues/13">자세히 →</a></div>
+            <a class="more" href="https://github.com/KIBA-Automation/quali-fit/issues/13">자세히 →</a></div>
         </div>
 
         <div class="kanban dim">
@@ -53,14 +63,14 @@
           <div class="title">안내 문서 · 이 페이지 정리</div>
           <div class="note">원장님·관계자가 진행 상황을 쉽게 보도록 정리하는 중.</div>
           <div class="meta"><span class="vchip">버전 0.1.0</span>
-            <a class="more" href="https://github.com/bookseal/quali-fit/issues/39">자세히 →</a></div>
+            <a class="more" href="https://github.com/KIBA-Automation/quali-fit/issues/39">자세히 →</a></div>
         </div>
 
         <div class="kanban">
           <div class="title">화면별로 코드 깔끔히 나누기</div>
           <div class="note">한 파일이 커져서, 화면 단위로 정리하는 작업(단계별).</div>
           <div class="meta">
-            <a class="more" href="https://github.com/bookseal/quali-fit/issues/40">자세히 →</a></div>
+            <a class="more" href="https://github.com/KIBA-Automation/quali-fit/issues/40">자세히 →</a></div>
         </div>
       </div>
 
@@ -72,21 +82,21 @@
           <div class="title">조직도 + 학력 한눈에 보기</div>
           <div class="note">직급 순서대로, 본부별로, 전공 범주별로 정리해서 표시.</div>
           <div class="meta"><span class="date">6월 15일 완료</span>
-            <a class="more" href="https://github.com/bookseal/quali-fit/pull/38">자세히 →</a></div>
+            <a class="more" href="https://github.com/KIBA-Automation/quali-fit/pull/38">자세히 →</a></div>
         </div>
 
         <div class="kanban">
           <div class="title">자료를 엑셀로 인쇄 (내보내기)</div>
           <div class="note">매핑 자료를 A3 인쇄용 엑셀로 저장.</div>
           <div class="meta"><span class="date">6월 11일 완료</span>
-            <a class="more" href="https://github.com/bookseal/quali-fit/pull/35">자세히 →</a></div>
+            <a class="more" href="https://github.com/KIBA-Automation/quali-fit/pull/35">자세히 →</a></div>
         </div>
 
         <div class="kanban">
           <div class="title">직원 추천 (이유까지 설명)</div>
           <div class="note">업무를 고르면 적합한 직원을 점수와 근거로 추천.</div>
           <div class="meta"><span class="date">5월 28일 완료</span>
-            <a class="more" href="https://github.com/bookseal/quali-fit/pull/11">자세히 →</a></div>
+            <a class="more" href="https://github.com/KIBA-Automation/quali-fit/pull/11">자세히 →</a></div>
         </div>
       </div>
 
@@ -95,19 +105,19 @@
 
   <!-- 2. 이번 주 / 지난 주 -->
   <section class="card">
-    <h2>이번 주 · 지난 주 진행</h2>
+    <h2 id="weeks">6월 주간 기록</h2>
     <p class="lead">주마다 한 일을 정리합니다(주간 보고용). 그 이전 기록은
        <a href="history.html">지난 기록 보기 →</a> 에 모아 둡니다.</p>
 
     <div class="week current">
-      <h3><span class="wk-tag now">이번 주</span> 6월 15일(월) ~ 6월 21일(일)</h3>
+      <h3><span class="wk-tag now">6월 3주</span> 6월 15일(월) ~ 6월 21일(일)</h3>
       <ul>
         <li><strong>조직도 · 학력 보기를 실제 서비스에 반영</strong> —
             직급 순서대로 정렬, 본부(원가·건설·학술)별로 묶기, 학력을 큰 전공 범주로 집계.
           <span class="refs">
-            <a class="pr"  href="https://github.com/bookseal/quali-fit/pull/38">작업 #38</a>
-            <a class="iss" href="https://github.com/bookseal/quali-fit/issues/36">할 일 #36</a>
-            <a class="iss" href="https://github.com/bookseal/quali-fit/issues/37">할 일 #37</a>
+            <a class="pr"  href="https://github.com/KIBA-Automation/quali-fit/pull/38">작업 #38</a>
+            <a class="iss" href="https://github.com/KIBA-Automation/quali-fit/issues/36">할 일 #36</a>
+            <a class="iss" href="https://github.com/KIBA-Automation/quali-fit/issues/37">할 일 #37</a>
             <a class="live" href="https://quali-fit.bit-habit.com/?mode=manage&amp;cat=employee_group&amp;svc=employee">▶ 조직도 화면</a>
             <a class="live" href="https://quali-fit.bit-habit.com/?mode=manage&amp;cat=employee_group&amp;svc=education">▶ 학력 화면</a>
           </span>
@@ -115,39 +125,39 @@
         <li>함께 만든 방법: 예린 님이 만들고 → 담당자가 실제 자료(직원 41명·학력 72건)로 확인한 뒤 반영했습니다.</li>
         <li><strong>이 진행 페이지를 새로 만들고 공개</strong>, 첫 화면 안내도 쉬운 한글로 정리.
           <span class="refs">
-            <a class="iss" href="https://github.com/bookseal/quali-fit/issues/39">할 일 #39</a>
-            <a class="pr"  href="https://github.com/bookseal/quali-fit/pull/42">작업 #42</a>
+            <a class="iss" href="https://github.com/KIBA-Automation/quali-fit/issues/39">할 일 #39</a>
+            <a class="pr"  href="https://github.com/KIBA-Automation/quali-fit/pull/42">작업 #42</a>
             <a class="live" href="https://bookseal.github.io/quali-fit/">▶ 이 페이지</a>
           </span>
         </li>
         <li>다음 작업 정리: 코드를 화면별로 나누는 계획 세움, 버전 번호 정돈(다음 = 0.1.1).
           <span class="refs">
-            <a class="iss" href="https://github.com/bookseal/quali-fit/issues/40">할 일 #40</a>
-            <a class="iss" href="https://github.com/bookseal/quali-fit/issues/41">할 일 #41</a>
-            <a class="iss" href="https://github.com/bookseal/quali-fit/issues/13">할 일 #13</a>
+            <a class="iss" href="https://github.com/KIBA-Automation/quali-fit/issues/40">할 일 #40</a>
+            <a class="iss" href="https://github.com/KIBA-Automation/quali-fit/issues/41">할 일 #41</a>
+            <a class="iss" href="https://github.com/KIBA-Automation/quali-fit/issues/13">할 일 #13</a>
           </span>
         </li>
       </ul>
     </div>
 
     <div class="week">
-      <h3><span class="wk-tag">지난 주</span> 6월 8일(월) ~ 6월 14일(일)</h3>
+      <h3><span class="wk-tag">6월 2주</span> 6월 8일(월) ~ 6월 14일(일)</h3>
       <ul>
         <li>처음 보는 사람을 위한 안내 문서 작성.
-          <span class="refs"><a class="pr" href="https://github.com/bookseal/quali-fit/pull/24">작업 #24</a></span>
+          <span class="refs"><a class="pr" href="https://github.com/KIBA-Automation/quali-fit/pull/24">작업 #24</a></span>
         </li>
         <li>화면 아래에 현재 버전·날짜(한국시간) 표시.
           <span class="refs">
-            <a class="pr" href="https://github.com/bookseal/quali-fit/pull/26">작업 #26</a>
-            <a class="pr" href="https://github.com/bookseal/quali-fit/pull/27">작업 #27</a>
+            <a class="pr" href="https://github.com/KIBA-Automation/quali-fit/pull/26">작업 #26</a>
+            <a class="pr" href="https://github.com/KIBA-Automation/quali-fit/pull/27">작업 #27</a>
             <a class="live" href="https://quali-fit.bit-habit.com">▶ 서비스</a>
           </span>
         </li>
         <li>업무 코드 표기 규칙 통일, 매핑 자료 내보내기(엑셀)까지. <span class="vchip">0.0.11~0.0.13</span>
           <span class="refs">
-            <a class="pr" href="https://github.com/bookseal/quali-fit/pull/29">작업 #29</a>
-            <a class="pr" href="https://github.com/bookseal/quali-fit/pull/32">작업 #32</a>
-            <a class="pr" href="https://github.com/bookseal/quali-fit/pull/35">작업 #35</a>
+            <a class="pr" href="https://github.com/KIBA-Automation/quali-fit/pull/29">작업 #29</a>
+            <a class="pr" href="https://github.com/KIBA-Automation/quali-fit/pull/32">작업 #32</a>
+            <a class="pr" href="https://github.com/KIBA-Automation/quali-fit/pull/35">작업 #35</a>
             <a class="live" href="https://quali-fit.bit-habit.com/?mode=manage&amp;cat=work_group&amp;svc=work_code_cert_map">▶ 매핑 화면</a>
           </span>
         </li>
@@ -157,7 +167,7 @@
 
   <!-- 3. 버전 기록 -->
   <section class="card">
-    <h2>버전 기록 (완성한 날짜)</h2>
+    <h2 id="versions">버전 기록 (완성한 날짜)</h2>
     <p class="lead">버전이 올라간 날짜를 보면 어느 속도로 진행됐는지 알 수 있습니다.</p>
     <table class="vh">
       <thead><tr><th>버전</th><th>무엇이 좋아졌나</th><th>완성한 날</th></tr></thead>
@@ -178,7 +188,7 @@
 
   <!-- 4. 만들어지는 과정 (쉬운 설명) -->
   <section class="card">
-    <h2>이 프로그램은 이렇게 만들어집니다</h2>
+    <h2 id="how">이 프로그램은 이렇게 만들어집니다</h2>
     <div class="flow">
       <div class="step"><span class="k">① 할 일 정하기</span><span class="d">무엇을 할지 카드로 적음</span></div>
       <div class="arrow">→</div>
@@ -198,8 +208,8 @@
 <footer class="site">
   <div class="wrap">
     quali-fit · 사내 도구 · 합성 데이터 버전 ·
-    <a href="https://github.com/bookseal/quali-fit">소스 저장소</a> ·
-    <a href="https://github.com/bookseal/quali-fit/blob/main/README.en.md">기술 문서(English)</a>
+    <a href="https://github.com/KIBA-Automation/quali-fit">소스 저장소</a> ·
+    <a href="https://github.com/KIBA-Automation/quali-fit/blob/main/README.en.md">기술 문서(English)</a>
   </div>
 </footer>
 
