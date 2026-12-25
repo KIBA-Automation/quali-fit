@@ -237,6 +237,11 @@ def render_cert_expiry_section(df: pd.DataFrame, today: date) -> None:
     st.caption("아래 표에서 편집 후 **저장**하세요.")
 
 
+# 큰 전공 범주 — 위에서부터 우선순위로 키워드 매칭. KECO 코드 대신
+# degree/faculty/major 텍스트를 직관적 학부 단위로 묶는다. (#37)
+# 매핑 표는 '회사 소개서' 기준으로 추후 조정 가능.
+# 분류 규칙을 고칠 때는 views/employee/education.py를 확인하세요.
+
 # ============================================================
 # Top-level mode (sidebar — primary nav)
 # ============================================================
